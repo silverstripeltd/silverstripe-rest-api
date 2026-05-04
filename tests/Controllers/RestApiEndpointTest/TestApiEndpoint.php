@@ -126,7 +126,7 @@ class TestApiEndpoint extends RestApiEndpoint implements PermissionProvider, Tes
         'updateApiConfig' => false,
     ];
 
-    public function providePermissions()
+    public static function providePermissions()
     {
         return [
             self::TEST_API_ACCESS => 'Test API access',

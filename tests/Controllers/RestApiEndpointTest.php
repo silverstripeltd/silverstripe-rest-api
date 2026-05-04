@@ -3,6 +3,7 @@
 namespace emteknetnz\RestApi\Tests\Controllers;
 
 use emteknetnz\RestApi\Controllers\RestApiEndpoint;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\FunctionalTest;
 use SilverStripe\Control\Director;
@@ -226,8 +227,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideAccess
      */
+    #[DataProvider('provideAccess')]
     public function testAccess(string $access, int $authLevel, int $expected): void
     {
         $this->setConfig(self::ACCESS, $access);
@@ -235,7 +236,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertSame($expected, $this->req('GET')->getStatusCode());
     }
 
-    public function provideAccess(): array
+    public static function provideAccess(): array
     {
         return [
             // Matrix - access [PUBLIC,LOGGED_IN,TEST_API_ACCESS] / authLevel [NONE,LOGGED_IN,PERM_CODE]
@@ -300,8 +301,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideCsrfToken
      */
+    #[DataProvider('provideCsrfToken')]
     public function testCsrfToken(
         string $access,
         string $csrfTokenType,
@@ -315,7 +316,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertSame($expectedStatusCode, $response->getStatusCode());
     }
 
-    public function provideCsrfToken(): array
+    public static function provideCsrfToken(): array
     {
         return [
             // Matrix - access [PUBLIC,LOGGED_IN,TEST_API_ACCESS] / $csrfTokenType [valid,invalid,missing]
@@ -368,8 +369,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiToken
      */
+    #[DataProvider('provideApiToken')]
     public function testApiTokenAuthentication(bool $allowApiToken, int $expectedStatusCode)
     {
         $this->setConfig(self::ALLOW_API_TOKEN, $allowApiToken);
@@ -396,7 +397,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertSame($expectedStatusCode, $response->getStatusCode());
     }
 
-    public function provideApiToken(): array
+    public static function provideApiToken(): array
     {
         return [
             [
@@ -411,8 +412,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideAllowedOperations
      */
+    #[DataProvider('provideAllowedOperations')]
     public function testAllowedOperations(string $method, array $operationTypesThatAllow): void
     {
         $this->setConfig(self::ACCESS, self::PUBLIC);
@@ -442,7 +443,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideAllowedOperations(): array
+    public static function provideAllowedOperations(): array
     {
         return [
             // Matrix - method [GET,POST,PATCH,DELETE,ACTION]
@@ -489,8 +490,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideMethodAllowsId
      */
+    #[DataProvider('provideMethodAllowsId')]
     public function testMethodAllowsId(string $method, bool $reqId, bool $expectStatusCode405)
     {
         $id = $reqId ? TestTask::get()->first()->ID : null;
@@ -503,7 +504,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideMethodAllowsId(): array
+    public static function provideMethodAllowsId(): array
     {
         return [
             // Matrix - method [GET,POST,PATCH,DELETE] / reqId [false,true]
@@ -551,8 +552,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideOptions
      */
+    #[DataProvider('provideOptions')]
     public function testOptions(string $allowedOperations, string $expected): void
     {
         $this->setConfig(self::ALLOWED_OPERATIONS, $allowedOperations);
@@ -567,7 +568,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideOptions(): array
+    public static function provideOptions(): array
     {
         return [
             // Matrix - allowedOperations [NONE,CREATE_EDIT_DELETE_ACTION,VIEW_CREATE_EDIT_DELETE_ACTION,VIEW_EDIT]
@@ -591,8 +592,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiViewOne
      */
+    #[DataProvider('provideApiViewOne')]
     public function testApiViewOne(
         string $callCanMethods,
         string $canMethodsThatPass,
@@ -624,7 +625,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiViewOne(): array
+    public static function provideApiViewOne(): array
     {
         return [
             // Matrix - callCanMethods [NONE,VIEW] / pass [NONE,VIEW]
@@ -773,8 +774,8 @@ class RestApiEndpointTest extends FunctionalTest
     // and if you want to restrict VIEW operations on children then you simply wouldn't include the endpoint config
 
     /**
-     * @dataProvider provideApiViewManyCheckCanMethodsAndAuthLevel
      */
+    #[DataProvider('provideApiViewManyCheckCanMethodsAndAuthLevel')]
     public function testApiViewManyCheckCanMethodsAndAuthLevel(
         string $callCanMethods,
         string $canMethodsThatPass,
@@ -793,7 +794,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertSame($expectedJson, $json);
     }
 
-    public function provideApiViewManyCheckCanMethodsAndAuthLevel(): array
+    public static function provideApiViewManyCheckCanMethodsAndAuthLevel(): array
     {
         $expectedJson = function(string $permCode) {
             return [
@@ -859,8 +860,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiViewManyFilter
      */
+    #[DataProvider('provideApiViewManyFilter')]
     public function testApiViewManyFilter(array $filter, int $expectedStatusCode, ?array $expectedJson): void
     {
         $qs = '';
@@ -884,7 +885,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiViewManyFilter(): array
+    public static function provideApiViewManyFilter(): array
     {
         return [
             'no-filter' => [
@@ -998,8 +999,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiViewManySort
      */
+    #[DataProvider('provideApiViewManySort')]
     public function testApiViewManySort(
         ?string $sort,
         int $expectedStatusCode,
@@ -1018,7 +1019,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiViewManySort(): array
+    public static function provideApiViewManySort(): array
     {
         return [
             'no sort' => [
@@ -1075,8 +1076,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiViewManyLimit
      */
+    #[DataProvider('provideApiViewManyLimit')]
     public function testApiViewManyLimit(
         ?string $limit,
         int $expectedStatusCode,
@@ -1094,7 +1095,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiViewManyLimit(): array
+    public static function provideApiViewManyLimit(): array
     {
         return [
             'no limit' => [
@@ -1134,8 +1135,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideLimitDefaultMax
      */
+    #[DataProvider('provideLimitDefaultMax')]
     public function testLimitDefaultMax(
         int $limitDefault,
         ?int $limitMax,
@@ -1152,7 +1153,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertCount($expected, $this->jsonBody($response));
     }
 
-    public function provideLimitDefaultMax(): array
+    public static function provideLimitDefaultMax(): array
     {
         return [
             'fallback to default' => [
@@ -1189,8 +1190,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiViewManyOffset
      */
+    #[DataProvider('provideApiViewManyOffset')]
     public function testApiViewManyOffset(
         ?string $limit,
         ?string $offset,
@@ -1213,7 +1214,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiViewManyOffset(): array
+    public static function provideApiViewManyOffset(): array
     {
         return [
             'no limit 1 offset' => [
@@ -1303,8 +1304,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiCreate
      */
+    #[DataProvider('provideApiCreate')]
     public function testApiCreate(
         string $callCanMethods,
         string $canMethodsThatPass,
@@ -1379,7 +1380,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiCreate(): array
+    public static function provideApiCreate(): array
     {
         return [
             // Passing in different types of data
@@ -1724,8 +1725,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiEdit
      */
+    #[DataProvider('provideApiEdit')]
     public function testApiEdit(
         string $callCanMethods,
         string $canMethodsThatPass,
@@ -1806,7 +1807,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiEdit(): array
+    public static function provideApiEdit(): array
     {
         return [
             // Passing in data tests
@@ -2171,8 +2172,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideApiDelete
      */
+    #[DataProvider('provideApiDelete')]
     public function testApiDelete(
         string $callCanMethods,
         string $canMethodsThatPass,
@@ -2212,7 +2213,7 @@ class RestApiEndpointTest extends FunctionalTest
         }
     }
 
-    public function provideApiDelete(): array
+    public static function provideApiDelete(): array
     {
         return [
             // Matrix - recordExists [true,false]
@@ -2293,8 +2294,8 @@ class RestApiEndpointTest extends FunctionalTest
     }
 
     /**
-     * @dataProvider provideUnicodeInJsonResponse
      */
+    #[DataProvider('provideUnicodeInJsonResponse')]
     public function testUnicodeInJsonResponse(string $title, string $contentLength): void
     {
         $config = Config::inst()->get(TestApiEndpoint::class, 'api_config');
@@ -2310,7 +2311,7 @@ class RestApiEndpointTest extends FunctionalTest
         $this->assertStringContainsString($title, $response->getBody());
     }
 
-    public function provideUnicodeInJsonResponse(): array
+    public static function provideUnicodeInJsonResponse(): array
     {
         return [
             [

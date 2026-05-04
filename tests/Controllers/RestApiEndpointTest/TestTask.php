@@ -7,7 +7,7 @@ use emteknetnz\RestApi\Tests\Controllers\RestApiTest\TestProject;
 use emteknetnz\RestApi\Tests\Controllers\RestApiTest\TestReporter;
 use emteknetnz\RestApi\Tests\Controllers\RestApiTest\TestCanMethodsTrait;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\ORM\ValidationResult;
+use SilverStripe\Core\Validation\ValidationResult;
 use emteknetnz\RestApi\Tests\Controllers\RestApiTest\TestVersionedExtension;
 use SilverStripe\Versioned\Versioned;
 
@@ -42,7 +42,7 @@ class TestTask extends DataObject implements TestOnly
 
     private static $table_name = 'TestTask';
 
-    public function validate()
+    public function validate(): ValidationResult
     {
         if ($this->Title !== '__INVALID__') {
             return parent::validate();

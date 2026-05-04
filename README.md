@@ -74,7 +74,7 @@ class MySiteTreeEndpoint extends RestApiEndpoint
 }
 ```
 
-Run `https://mysite.test/dev/build?flush=1`
+Run `https://mysite.test/db:build?flush`
 
 Visit `https://mysite.test/api/pages` to see endpoint data.
 
@@ -272,7 +272,7 @@ Example:
 
 ## Endpoint configuration options<a name="readme-config"></a>
 
-Endpoint configuration is done using the `private array static $api_config` field on your subclass of `RestApiEndpoint`. Remember to `?flush=1` to apply the new configuration. The following table includes a list of configuration constants available on the `RestApiEndpoint` class.
+Endpoint configuration is done using the `private array static $api_config` field on your subclass of `RestApiEndpoint`. Remember to `?flush` to apply the new configuration. The following table includes a list of configuration constants available on the `RestApiEndpoint` class.
 
 | Key | Description |
 | - | - |

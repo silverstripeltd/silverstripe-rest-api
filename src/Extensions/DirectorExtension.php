@@ -18,10 +18,7 @@ class DirectorExtension extends Extension
     {
         $addedRules = [];
         $config = Config::inst();
-        foreach (ClassInfo::allClasses() as $class) {
-            if (!is_a($class, RestApiEndpoint::class, true)) {
-                continue;
-            }
+        foreach (ClassInfo::subclassesFor(RestApiEndpoint::class, false) as $class) {
             $path = $config->get($class, 'api_config')[RestApiEndpoint::PATH] ?? null;
             if (is_null($path)) {
                 continue;
