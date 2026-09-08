@@ -103,7 +103,7 @@ abstract class RestApiEndpoint extends Controller
                     return $this->apiOptions();
                 case 'GET':
                     return $this->apiView();
-                case 'HEAD';
+                case 'HEAD':
                     return $this->apiHead();
                 case 'PATCH':
                     return $this->apiEdit();
