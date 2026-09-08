@@ -2432,9 +2432,9 @@ class RestApiEndpointTest extends FunctionalTest
 
     private function req(
         string $method,
-        int $id = null,
-        string $action = null,
-        string $qs = null,
+        ?int $id = null,
+        ?string $action = null,
+        ?string $qs = null,
         ?array $dataForBody = null,
         ?string $rawBody = '',
         string $csrfTokenType = 'valid',
